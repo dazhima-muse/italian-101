@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Italian 101 — A1 to B2</title>
+<style>
+  :root{
+    --bg:#f6f8f4; --card:#ffffff; --ink:#1e2a22; --muted:#5c6f60; --line:#dce5da;
+    --accent:#008c45; --accent2:#cd212a; --ok:#1e8e4f; --learn:#d98e04;
+    --chip:#edf3ea; --shadow:0 2px 10px rgba(20,50,25,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15181a; --card:#1f2326; --ink:#eef1ee; --muted:#9aa79e; --line:#31363a; --chip:#272c2a; --shadow:0 2px 10px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(90deg,#008c45 0 33%,#f4f0e6 33% 66%,#cd212a 66% 100%);color:#122;padding:0}
+  header .in{background:rgba(255,255,255,.88);padding:26px 18px 20px;text-align:center}
+  @media (prefers-color-scheme: dark){ header .in{background:rgba(20,22,24,.88);color:#eef1ee} }
+  header h1{margin:0;font-size:29px}
+  header p{margin:6px 0 0;opacity:.85;font-size:15px}
+  .wrap{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+  nav.tabs button{flex:1;min-width:100px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:15px;cursor:pointer;box-shadow:var(--shadow)}
+  nav.tabs button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  h2.level{margin:24px 0 4px;font-size:21px}
+  .tagline{color:var(--muted);margin:0 0 8px}
+  .lesson-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;box-shadow:var(--shadow)}
+  .lesson-card:hover{border-color:var(--accent)}
+  .lesson-card .t{font-weight:600}
+  .lesson-card .s{color:var(--muted);font-size:13px}
+  .done-badge{color:var(--ok);font-weight:700;font-size:13px;white-space:nowrap}
+  section.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+  section.panel h3{margin:0 0 10px;font-size:18px;color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+  .spk{cursor:pointer;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--ink);white-space:nowrap}
+  .spk:hover{border-color:var(--accent)}
+  .dlg{margin:8px 0}
+  .dlg .who{font-weight:700}
+  .ex{border-top:1px solid var(--line);padding:10px 0}
+  .ex:first-of-type{border-top:none}
+  .ans{display:none;margin-top:6px;background:var(--chip);border-radius:8px;padding:8px 10px;font-size:14.5px}
+  .ans.show{display:block}
+  .backbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px;box-shadow:var(--shadow)}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .rowbtns button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px}
+  .rowbtns button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .flash{perspective:900px;margin:16px auto;max-width:520px}
+  .flash-inner{position:relative;height:210px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+  .flash.flipped .flash-inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+  .face.back{transform:rotateY(180deg)}
+  .face .big{font-size:28px;font-weight:700}
+  .face .small{color:var(--muted);margin-top:8px;font-size:16px}
+  .statebtns{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .statebtns button{border-radius:999px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+  .statebtns button.sel-learning{border-color:var(--learn);color:var(--learn);font-weight:700}
+  .statebtns button.sel-known{border-color:var(--ok);color:var(--ok);font-weight:700}
+  .prog{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:8px 0}
+  .prog i{display:block;height:100%;background:var(--ok)}
+  .quizq{font-size:19px;font-weight:600;margin:10px 0}
+  .opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;font-size:15.5px}
+  .opt.right{border-color:var(--ok);background:rgba(30,142,79,.12)}
+  .opt.wrong{border-color:var(--accent2);background:rgba(205,33,42,.10)}
+  .muted{color:var(--muted)} .center{text-align:center}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 14px 34px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>🇮🇹 Italian 101</h1>
+  <p>4 levels · 16 lessons · 130 words & phrases · 64 exercises — A1 Principiante to B2 Intermedio avanzato</p>
+</div></header>
+<div class="wrap">
+  <nav class="tabs">
+    <button id="tab-lessons" class="active" onclick="showView('lessons')">📚 Lessons</button>
+    <button id="tab-cards" onclick="startCards('all')">🃏 Flashcards</button>
+    <button id="tab-quiz" onclick="startQuiz()">📝 Quiz</button>
+  </nav>
+  <div id="view-lessons"></div>
+  <div id="view-lesson" style="display:none"></div>
+  <div id="view-cards" style="display:none"></div>
+  <div id="view-quiz" style="display:none"></div>
+</div>
+<footer>Italian 101 · Pronunciation plays at 0.75× speed · Progress is saved in this browser.</footer>
+<script>
+"use strict";
+const LEVELS = [
+ {
+  "id": "a1",
+  "code": "A1",
+  "name": "Principiante",
+  "tagline": "Sounds, greetings, and your first real sentences.",
+  "lessons": [
+   {
+    "id": "a1-1",
+    "title": "Saluti e presentazioni",
+    "focus": "Greetings & introductions",
+    "minutes": 15,
+    "intro": "Italian greetings warm up fast: ciao works for hello and goodbye with friends, while buongiorno (good morning/day) and buonasera (good evening) are the safe all-purpose choices. Use tu with friends and people your age, Lei — with a capital L in writing — for formality. A handshake is standard; friends often kiss once on each cheek.",
+    "vocab": [
+     {
+      "it": "ciao",
+      "en": "hi / bye (informal)",
+      "pron": "chow"
+     },
+     {
+      "it": "buongiorno",
+      "en": "good morning / good day",
+      "pron": "bwon-JOR-noh"
+     },
+     {
+      "it": "buonasera",
+      "en": "good evening",
+      "pron": "bwon-ah-SEH-rah"
+     },
+     {
+      "it": "come ti chiami?",
+      "en": "What's your name? (informal)",
+      "pron": "KOH-meh tee KYAH-mee"
+     },
+     {
+      "it": "mi chiamo…",
+      "en": "My name is…",
+      "pron": "mee KYAH-moh"
+     },
+     {
+      "it": "piacere",
+      "en": "nice to meet you",
+      "pron": "pyah-CHEH-reh"
+     },
+     {
+      "it": "grazie",
+      "en": "thank you",
+      "pron": "GRAH-tsyeh"
+     },
+     {
+      "it": "per favore",
+      "en": "please",
+      "pron": "pehr fah-VOH-reh"
+     },
+     {
+      "it": "arrivederci",
+      "en": "goodbye",
+      "pron": "ah-ree-veh-DEHR-chee"
+     },
+     {
+      "it": "come stai?",
+      "en": "How are you? (informal)",
+      "pron": "KOH-meh STY"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Essere — saying who you are",
+      "body": "Essere is the verb 'to be' for identity, origin, and description. Its present forms are irregular and worth memorizing cold: io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono.",
+      "examples": [
+       {
+        "it": "Sono studente.",
+        "en": "I am a student."
+       },
+       {
+        "it": "Lei è d'Italia.",
+        "en": "She is from Italy."
+       },
+       {
+        "it": "Di dove sei?",
+        "en": "Where are you from?"
+       }
+      ]
+     },
+     {
+      "title": "Chiamarsi — names are reflexive",
+      "body": "To say your name, Italian uses chiamarsi, literally 'to call oneself': Mi chiamo Anna — 'I call myself Anna.' The little word in front (mi, ti, si) changes with the person.",
+      "examples": [
+       {
+        "it": "Come si chiama Lei?",
+        "en": "What is your name? (formal)"
+       },
+       {
+        "it": "Si chiama Carlo.",
+        "en": "His name is Carlo."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Giulia",
+      "it": "Buongiorno! Mi chiamo Giulia. E tu?",
+      "en": "Good morning! My name is Giulia. And you?"
+     },
+     {
+      "speaker": "Marco",
+      "it": "Ciao, Giulia. Io sono Marco. Piacere.",
+      "en": "Hi, Giulia. I'm Marco. Nice to meet you."
+     },
+     {
+      "speaker": "Giulia",
+      "it": "Di dove sei, Marco?",
+      "en": "Where are you from, Marco?"
+     },
+     {
+      "speaker": "Marco",
+      "it": "Sono di Napoli, ma abito a Roma.",
+      "en": "I'm from Naples, but I live in Rome."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "You meet your teacher at 9 a.m. You say:",
+      "options": [
+       "Buonasera",
+       "Buongiorno",
+       "Ciao ciao"
+      ],
+      "answer": 1,
+      "explain": "Buongiorno covers morning and most of the day, and it's polite."
+     },
+     {
+      "kind": "fill",
+      "prompt": "Complete: «Mi ___ Anna» (My name is Anna).",
+      "answer": "chiamo",
+      "accept": [
+       "chiamo"
+      ],
+      "explain": "Chiamarsi: mi chiamo, ti chiami, si chiama."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Lei ___ di Milano.» Choose the correct form of essere.",
+      "options": [
+       "sono",
+       "sei",
+       "è"
+      ],
+      "answer": 2,
+      "explain": "Lui/lei take è."
+     },
+     {
+      "kind": "fill",
+      "prompt": "How do you say 'thank you'?",
+      "answer": "grazie",
+      "accept": [
+       "grazie"
+      ],
+      "explain": "Grazie — the z sounds like 'ts': GRAH-tsyeh."
+     }
+    ]
+   },
+   {
+    "id": "a1-2",
+    "title": "L'alfabeto e i numeri",
+    "focus": "Alphabet, numbers & pronunciation",
+    "minutes": 15,
+    "intro": "Italian spelling is almost perfectly phonetic: what you see is what you say. The traps are just a few — c and g change sound before e and i (ciao = 'chao', gelato = 'jeh-LAH-toh'), gli sounds like the 'lli' in 'million', gn like the 'ny' in 'canyon', and h is always silent. Learn those and you can read any sign in Italy aloud.",
+    "vocab": [
+     {
+      "it": "come si scrive?",
+      "en": "How do you spell it?",
+      "pron": "KOH-meh see SKREE-veh"
+     },
+     {
+      "it": "uno, due, tre",
+      "en": "one, two, three",
+      "pron": "OO-noh, DOO-eh, treh"
+     },
+     {
+      "it": "quattro, cinque, sei",
+      "en": "four, five, six",
+      "pron": "KWAHT-troh, CHEEN-kweh, say"
+     },
+     {
+      "it": "sette, otto, nove, dieci",
+      "en": "seven, eight, nine, ten",
+      "pron": "SEHT-teh, OHT-toh, NOH-veh, DYEH-chee"
+     },
+     {
+      "it": "venti",
+      "en": "twenty",
+      "pron": "VEHN-tee"
+     },
+     {
+      "it": "cento",
+      "en": "one hundred",
+      "pron": "CHEHN-toh"
+     },
+     {
+      "it": "mille",
+      "en": "one thousand",
+      "pron": "MEEL-leh"
+     },
+     {
+      "it": "il numero di telefono",
+      "en": "the phone number",
+      "pron": "eel NOO-meh-roh dee teh-LEH-foh-noh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Double consonants matter",
+      "body": "A doubled consonant is held longer and changes meaning: pala (shovel) vs palla (ball), nono (ninth) vs nonno (grandfather). Stress usually falls on the second-to-last syllable; an accent mark (città, caffè) pulls it to the end.",
+      "examples": [
+       {
+        "it": "il nonno — NOHN-noh",
+        "en": "the grandfather (hold the nn)"
+       },
+       {
+        "it": "la città — cheet-TAH",
+        "en": "the city (final stress)"
+       }
+      ]
+     },
+     {
+      "title": "Numbers 0–100",
+      "body": "The tens are venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta. Join units directly: trentuno, quarantadue. Watch the elision: ventuno and ventotto drop the final vowel of venti; uno becomes un before a masculine noun.",
+      "examples": [
+       {
+        "it": "Ho ventuno anni.",
+        "en": "I am twenty-one years old."
+       },
+       {
+        "it": "Ci sono trentadue studenti.",
+        "en": "There are thirty-two students."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Impiegato",
+      "it": "Il suo numero di telefono, per favore?",
+      "en": "Your phone number, please?"
+     },
+     {
+      "speaker": "Anna",
+      "it": "È il tre, tre, cinque… zero, due, tre, otto.",
+      "en": "It's three, three, five… zero, two, three, eight."
+     },
+     {
+      "speaker": "Impiegato",
+      "it": "E come si scrive il suo nome?",
+      "en": "And how do you spell your name?"
+     },
+     {
+      "speaker": "Anna",
+      "it": "A-enne-a. Anna.",
+      "en": "A-n-a. Anna."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "How is 'ciao' pronounced?",
+      "options": [
+       "kee-AH-oh",
+       "chow",
+       "see-AH-oh"
+      ],
+      "answer": 1,
+      "explain": "C before i sounds like English 'ch': ciao = chow."
+     },
+     {
+      "kind": "fill",
+      "prompt": "Write the number: 15",
+      "answer": "quindici",
+      "accept": [
+       "quindici"
+      ],
+      "explain": "Undici, dodici, tredici, quattordici, quindici — the teens each have their own word."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Ho ___ anni» for age 20:",
+      "options": [
+       "venti",
+       "ventuno",
+       "ventidue"
+      ],
+      "answer": 0,
+      "explain": "Venti = 20. Ages use avere: Ho venti anni."
+     },
+     {
+      "kind": "fill",
+      "prompt": "How do you ask 'How do you spell it?' — «Come si ___?»",
+      "answer": "scrive",
+      "accept": [
+       "scrive"
+      ],
+      "explain": "Scrivere → si scrive."
+     }
+    ]
+   },
+   {
+    "id": "a1-3",
+    "title": "La famiglia e le descrizioni",
+    "focus": "Family, adjectives & agreement",
+    "minutes": 20,
+    "intro": "La famiglia is the center of Italian life — Sunday lunch with grandparents is still an institution. Describing people is also where adjective agreement clicks: adjectives copy the noun's gender and number. Un ragazzo alto, una ragazza alta, dei ragazzi alti. Once your eye catches those endings automatically, half of Italian grammar falls into place.",
+    "vocab": [
+     {
+      "it": "la madre / il padre",
+      "en": "mother / father",
+      "pron": "MAH-dreh / PAH-dreh"
+     },
+     {
+      "it": "il fratello / la sorella",
+      "en": "brother / sister",
+      "pron": "frah-TEHL-loh / soh-REHL-lah"
+     },
+     {
+      "it": "il figlio / la figlia",
+      "en": "son / daughter",
+      "pron": "FEEL-yoh / FEEL-yah"
+     },
+     {
+      "it": "i nonni",
+      "en": "grandparents",
+      "pron": "NOHN-nee"
+     },
+     {
+      "it": "alto / bassa",
+      "en": "tall / short",
+      "pron": "AHL-toh / BAHS-sah"
+     },
+     {
+      "it": "giovane / anziano",
+      "en": "young / elderly",
+      "pron": "JOH-vah-neh / ahn-TSYAH-noh"
+     },
+     {
+      "it": "simpatico",
+      "en": "nice, likeable",
+      "pron": "seem-PAH-tee-koh"
+     },
+     {
+      "it": "i capelli",
+      "en": "hair",
+      "pron": "kah-PEHL-lee"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Gender and agreement",
+      "body": "Every noun is masculine or feminine — usually -o for masculine, -a for feminine, -e for either. Adjectives copy the noun: il libro rosso, la casa rossa, i libri rossi. Articles do the same: il, lo, la, i, gli, le (and un, uno, una for 'a').",
+      "examples": [
+       {
+        "it": "Mia sorella è alta e simpatica.",
+        "en": "My sister is tall and nice."
+       },
+       {
+        "it": "I nonni sono anziani.",
+        "en": "The grandparents are elderly."
+       }
+      ]
+     },
+     {
+      "title": "Possessives: mio, tuo, suo",
+      "body": "Possessives behave like adjectives and agree with the thing owned, not the owner: il mio libro, la mia casa, i miei libri. Uniquely, family members in the singular drop the article: mia madre, tuo fratello — but i miei genitori keeps it in the plural.",
+      "examples": [
+       {
+        "it": "I miei genitori abitano a Chicago.",
+        "en": "My parents live in Chicago."
+       },
+       {
+        "it": "Come si chiama tua sorella?",
+        "en": "What's your sister's name?"
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Sofia",
+      "it": "Hai fratelli o sorelle?",
+      "en": "Do you have brothers or sisters?"
+     },
+     {
+      "speaker": "Luca",
+      "it": "Sì, una sorella maggiore. Si chiama Paola ed è molto simpatica.",
+      "en": "Yes, an older sister. Her name is Paola and she's very nice."
+     },
+     {
+      "speaker": "Sofia",
+      "it": "E i tuoi genitori? Dove abitano?",
+      "en": "And your parents? Where do they live?"
+     },
+     {
+      "speaker": "Luca",
+      "it": "Abitano vicino a qui, con i miei nonni.",
+      "en": "They live near here, with my grandparents."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«La casa è ___» (big):",
+      "options": [
+       "grande (m)",
+       "granda",
+       "grande"
+      ],
+      "answer": 2,
+      "explain": "Grande ends in -e and doesn't change for gender — only for number (grandi)."
+     },
+     {
+      "kind": "fill",
+      "prompt": "Complete with the right article: «___ sorella» (the sister)",
+      "answer": "la",
+      "accept": [
+       "la"
+      ],
+      "explain": "Sorella is feminine: la sorella."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«I miei fratelli sono ___» (tall):",
+      "options": [
+       "alta",
+       "alto",
+       "alti"
+      ],
+      "answer": 2,
+      "explain": "Masculine plural: alti."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'My mother' in Italian (family member — no article): «___ madre»",
+      "answer": "mia",
+      "accept": [
+       "mia"
+      ],
+      "explain": "Singular family members drop the article: mia madre."
+     }
+    ]
+   },
+   {
+    "id": "a1-4",
+    "title": "Al bar: ordinare e pagare",
+    "focus": "Ordering food & drink, volere and piacere",
+    "minutes": 20,
+    "intro": "In Italy the bar is a café — the social engine of every town, where an espresso at the counter costs little and is drunk standing in two minutes. Two verbs unlock almost any order: volere (to want), softened to vorrei ('I would like'), and the wonderfully backwards piacere, where the thing liked is the subject: Mi piace il caffè — literally 'coffee pleases me.'",
+    "vocab": [
+     {
+      "it": "un caffè",
+      "en": "an espresso",
+      "pron": "kahf-FEH"
+     },
+     {
+      "it": "il conto, per favore",
+      "en": "the check, please",
+      "pron": "KOHN-toh pehr fah-VOH-reh"
+     },
+     {
+      "it": "vorrei…",
+      "en": "I would like… (polite)",
+      "pron": "vohr-RAY"
+     },
+     {
+      "it": "la colazione",
+      "en": "breakfast",
+      "pron": "koh-lah-TSYOH-neh"
+     },
+     {
+      "it": "il barista",
+      "en": "the barista / bartender",
+      "pron": "bah-REES-tah"
+     },
+     {
+      "it": "quanto costa?",
+      "en": "How much does it cost?",
+      "pron": "KWAHN-toh KOH-stah"
+     },
+     {
+      "it": "buono / buonissimo",
+      "en": "good / delicious",
+      "pron": "BWOH-noh / bwoh-NEES-see-moh"
+     },
+     {
+      "it": "lo scontrino",
+      "en": "the receipt (keep it — it's the law)",
+      "pron": "skohn-TREE-noh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Piacere — thinking backwards",
+      "body": "Conjugate piacere by the thing liked, not the person: Mi piace il caffè (one thing), Mi piacciono le brioche (plural). The person goes in front as mi, ti, gli/le, ci, vi, gli. Same pattern: interessare, mancare (to miss/lack).",
+      "examples": [
+       {
+        "it": "Ti piace il tè?",
+        "en": "Do you like tea?"
+       },
+       {
+        "it": "Ci piacciono gli spaghetti.",
+        "en": "We like spaghetti."
+       }
+      ]
+     },
+     {
+      "title": "Volere and vorrei",
+      "body": "Volere is irregular: voglio, vuoi, vuole, vogliamo, volete, vogliono. For ordering, Italians soften it to the conditional vorrei ('I would like') — Vorrei un cappuccino. Note: a cappuccino after 11 a.m. marks you as a tourist; Italians take it only at breakfast.",
+      "examples": [
+       {
+        "it": "Vorrei un caffè, per favore.",
+        "en": "I'd like a coffee, please."
+       },
+       {
+        "it": "Volete altro?",
+        "en": "Would you like anything else?"
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Barista",
+      "it": "Buongiorno. Desidera?",
+      "en": "Good morning. What would you like?"
+     },
+     {
+      "speaker": "Elena",
+      "it": "Vorrei un cappuccino e una brioche.",
+      "en": "I'd like a cappuccino and a pastry."
+     },
+     {
+      "speaker": "Barista",
+      "it": "Altro?",
+      "en": "Anything else?"
+     },
+     {
+      "speaker": "Elena",
+      "it": "No, grazie. Quant'è?",
+      "en": "No, thank you. How much is it?"
+     },
+     {
+      "speaker": "Barista",
+      "it": "Sono tre euro e cinquanta.",
+      "en": "That's three euros fifty."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Mi ___ gli spaghetti» (I like spaghetti):",
+      "options": [
+       "piace",
+       "piacciono",
+       "piaccio"
+      ],
+      "answer": 1,
+      "explain": "The thing liked is plural, so piacere takes -ono: piacciono."
+     },
+     {
+      "kind": "fill",
+      "prompt": "The polite 'I would like' — one word:",
+      "answer": "vorrei",
+      "accept": [
+       "vorrei"
+      ],
+      "explain": "Vorrei is the conditional of volere — the standard polite order."
+     },
+     {
+      "kind": "choice",
+      "prompt": "In Italy, un caffè means:",
+      "options": [
+       "any coffee",
+       "an espresso",
+       "a coffee with milk"
+      ],
+      "answer": 1,
+      "explain": "Un caffè is always an espresso. For a long coffee ask for un caffè lungo or un americano."
+     },
+     {
+      "kind": "fill",
+      "prompt": "Ask for the check: «Il ___, per favore»",
+      "answer": "conto",
+      "accept": [
+       "conto"
+      ],
+      "explain": "Il conto = the bill/check."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "a2",
+  "code": "A2",
+  "name": "Elementare",
+  "tagline": "Routines, the past, and getting things done around town.",
+  "lessons": [
+   {
+    "id": "a2-1",
+    "title": "La giornata tipica",
+    "focus": "Reflexive verbs & daily routine",
+    "minutes": 20,
+    "intro": "Talking about your day forces the reflexive verbs — actions you do to yourself: svegliarsi (to wake up), alzarsi, farsi la doccia, vestirsi. Italian schedules run on their own rhythm too: lunch around 1, dinner rarely before 8, and many shops still close for a few hours in the early afternoon.",
+    "vocab": [
+     {
+      "it": "svegliarsi",
+      "en": "to wake up",
+      "pron": "svay-LYAHR-see"
+     },
+     {
+      "it": "alzarsi",
+      "en": "to get up",
+      "pron": "ahl-TSAHR-see"
+     },
+     {
+      "it": "farsi la doccia",
+      "en": "to take a shower",
+      "pron": "FAHR-see lah DOH-chah"
+     },
+     {
+      "it": "andare a letto",
+      "en": "to go to bed",
+      "pron": "ahn-DAH-reh ah LEHT-toh"
+     },
+     {
+      "it": "alle sette",
+      "en": "at seven o'clock",
+      "pron": "AHL-leh SEHT-teh"
+     },
+     {
+      "it": "presto / tardi",
+      "en": "early / late",
+      "pron": "PREH-stoh / TAHR-dee"
+     },
+     {
+      "it": "ogni giorno",
+      "en": "every day",
+      "pron": "OHN-yee JOR-noh"
+     },
+     {
+      "it": "il lavoro",
+      "en": "work / job",
+      "pron": "lah-VOH-roh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Reflexive verbs",
+      "body": "Put the pronoun (mi, ti, si, ci, vi, si) before the conjugated verb, or attach it to the infinitive: Mi sveglio alle sei. / Voglio alzarmi presto. Many daily verbs are reflexive in Italian where English has nothing: lavarsi, sedersi, addormentarsi.",
+      "examples": [
+       {
+        "it": "Lei si alza presto.",
+        "en": "She gets up early."
+       },
+       {
+        "it": "Ci addormentiamo tardi.",
+        "en": "We fall asleep late."
+       }
+      ]
+     },
+     {
+      "title": "Telling time",
+      "body": "È l'una (1:00 is singular), Sono le due/tre… (plural hours). Add minutes with e: Sono le tre e un quarto (3:15), Sono le cinque e mezzo (5:30). For the second half hour, Italian often subtracts: Sono le sei meno dieci (5:50).",
+      "examples": [
+       {
+        "it": "Che ora è?",
+        "en": "What time is it?"
+       },
+       {
+        "it": "La lezione comincia alle nove.",
+        "en": "The lesson starts at nine."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Paolo",
+      "it": "A che ora ti alzi durante la settimana?",
+      "en": "What time do you get up during the week?"
+     },
+     {
+      "speaker": "Rosa",
+      "it": "Mi sveglio alle sei e mezzo, ma mi alzo alle sette.",
+      "en": "I wake up at six-thirty, but I get up at seven."
+     },
+     {
+      "speaker": "Paolo",
+      "it": "Io faccio la doccia la sera e vado a letto tardi.",
+      "en": "I shower in the evening and go to bed late."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "fill",
+      "prompt": "«Io ___ alzo alle sette» (I get up) — reflexive pronoun:",
+      "answer": "mi",
+      "accept": [
+       "mi"
+      ],
+      "explain": "Io → mi: Mi alzo."
+     },
+     {
+      "kind": "choice",
+      "prompt": "How do you say 1:00?",
+      "options": [
+       "Sono l'una",
+       "È l'una",
+       "È le una"
+      ],
+      "answer": 1,
+      "explain": "One o'clock is singular: È l'una."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Loro ___ alle undici» (they go to bed — andare a letto):",
+      "options": [
+       "vanno a letto",
+       "va a letto",
+       "andiamo a letto"
+      ],
+      "answer": 0,
+      "explain": "Loro takes vanno: vanno a letto."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'Every day' in Italian: «___ giorno»",
+      "answer": "ogni",
+      "accept": [
+       "ogni"
+      ],
+      "explain": "Ogni giorno — ogni never changes form."
+     }
+    ]
+   },
+   {
+    "id": "a2-2",
+    "title": "Il passato prossimo: raccontare il passato",
+    "focus": "The present-perfect past tense",
+    "minutes": 25,
+    "intro": "The passato prossimo tells finished past actions — the backbone of every story in spoken Italian. It's built like English 'have done': avere (or essere) + past participle. Ho parlato, ho mangiato. The catch is choosing the auxiliary: verbs of movement and change (andare, arrivare, partire, nascere) take essere — and then the participle agrees: Maria è arrivata.",
+    "vocab": [
+     {
+      "it": "ieri",
+      "en": "yesterday",
+      "pron": "YEH-ree"
+     },
+     {
+      "it": "ieri sera",
+      "en": "last night",
+      "pron": "YEH-ree SEH-rah"
+     },
+     {
+      "it": "la settimana scorsa",
+      "en": "last week",
+      "pron": "seht-tee-MAH-nah SKOR-sah"
+     },
+     {
+      "it": "viaggiare",
+      "en": "to travel",
+      "pron": "vyah-JAH-reh"
+     },
+     {
+      "it": "comprare",
+      "en": "to buy",
+      "pron": "kohm-PRAH-reh"
+     },
+     {
+      "it": "arrivare",
+      "en": "to arrive",
+      "pron": "ah-ree-VAH-reh"
+     },
+     {
+      "it": "divertirsi",
+      "en": "to have a good time",
+      "pron": "dee-vehr-TEER-see"
+     },
+     {
+      "it": "il viaggio",
+      "en": "the trip",
+      "pron": "VYAH-joh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Forming the passato prossimo",
+      "body": "Avere: ho, hai, ha, abbiamo, avete, hanno + participle (-are → -ato, -ere → -uto, -ire → -ito). Irregular participles to know: aperto (aprire), detto (dire), fatto (fare), letto (leggere), preso (prendere), visto (vedere), stato (essere).",
+      "examples": [
+       {
+        "it": "Ieri abbiamo viaggiato in treno.",
+        "en": "Yesterday we traveled by train."
+       },
+       {
+        "it": "Lei ha comprato un libro.",
+        "en": "She bought a book."
+       }
+      ]
+     },
+     {
+      "title": "Essere verbs agree",
+      "body": "Movement and change verbs take essere: andare, venire, arrivare, partire, entrare, uscire, salire, scendere, nascere, morire, rimanere, diventare — plus all reflexives. The participle then agrees with the subject: Marco è partito, le ragazze sono partite.",
+      "examples": [
+       {
+        "it": "Maria è arrivata venerdì.",
+        "en": "Maria arrived on Friday."
+       },
+       {
+        "it": "Ci siamo divertiti molto.",
+        "en": "We had a great time."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Carmen",
+      "it": "Com'è andato il viaggio a Firenze?",
+      "en": "How did the trip to Florence go?"
+     },
+     {
+      "speaker": "Luigi",
+      "it": "Benissimo! Siamo arrivati venerdì e abbiamo mangiato di tutto.",
+      "en": "Great! We arrived on Friday and ate everything."
+     },
+     {
+      "speaker": "Carmen",
+      "it": "Siete andati ai musei?",
+      "en": "Did you go to the museums?"
+     },
+     {
+      "speaker": "Luigi",
+      "it": "Sì, e ho comprato regali per tutta la famiglia. Ci siamo divertiti tantissimo.",
+      "en": "Yes, and I bought gifts for the whole family. We had a wonderful time."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "fill",
+      "prompt": "«Ieri io ___ con mia madre» (I spoke — parlare, passato prossimo):",
+      "answer": "ho parlato",
+      "accept": [
+       "ho parlato"
+      ],
+      "explain": "Avere + participle: ho parlato."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Loro ___ al cinema» (they went):",
+      "options": [
+       "sono andati",
+       "hanno andati",
+       "sono andare"
+      ],
+      "answer": 0,
+      "explain": "Andare takes essere: sono andati."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Maria ___ a casa» (she arrived) — the participle must agree:",
+      "options": [
+       "è arrivato",
+       "è arrivata",
+       "ha arrivata"
+      ],
+      "answer": 1,
+      "explain": "With essere, the participle agrees: feminine singular → arrivata."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Noi ___ la pizza» (we ate — mangiare, passato prossimo):",
+      "answer": "abbiamo mangiato",
+      "accept": [
+       "abbiamo mangiato"
+      ],
+      "explain": "Mangiare takes avere: abbiamo mangiato."
+     }
+    ]
+   },
+   {
+    "id": "a2-3",
+    "title": "Fare spese e in città",
+    "focus": "Shopping, comparisons & directions",
+    "minutes": 20,
+    "intro": "Running errands is where A2 Italian earns its keep: asking where things are, trying things on, and comparing prices. Learn questo/quello (this/that) and the comparison frame più… di/che, and you can handle any market stall — weekly outdoor markets (il mercato) are still the heart of shopping in most Italian towns.",
+    "vocab": [
+     {
+      "it": "il negozio",
+      "en": "the store",
+      "pron": "neh-GOH-tsyoh"
+     },
+     {
+      "it": "il mercato",
+      "en": "the market",
+      "pron": "mehr-KAH-toh"
+     },
+     {
+      "it": "economico / caro",
+      "en": "cheap / expensive",
+      "pron": "eh-koh-NOH-mee-koh / KAH-roh"
+     },
+     {
+      "it": "la taglia",
+      "en": "size (clothing)",
+      "pron": "TAHL-yah"
+     },
+     {
+      "it": "a destra",
+      "en": "to the right",
+      "pron": "ah DEH-strah"
+     },
+     {
+      "it": "a sinistra",
+      "en": "to the left",
+      "pron": "ah see-NEES-trah"
+     },
+     {
+      "it": "sempre dritto",
+      "en": "straight ahead",
+      "pron": "SEHM-preh DREET-toh"
+     },
+     {
+      "it": "l'angolo",
+      "en": "the corner",
+      "pron": "LAHN-goh-loh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Comparisons",
+      "body": "Più + adjective + di (before nouns and pronouns) or che (before adjectives, verbs, and prepositional phrases): più caro di questo, più grande che bello. Meno works the same way. The irregulars: buono → migliore, cattivo → peggiore, grande → maggiore, piccolo → minore.",
+      "examples": [
+       {
+        "it": "Questa borsa è più cara di quella.",
+        "en": "This bag is more expensive than that one."
+       },
+       {
+        "it": "Il mercato è migliore del centro commerciale.",
+        "en": "The market is better than the mall."
+       }
+      ]
+     },
+     {
+      "title": "Questo and quello",
+      "body": "Questo (this, near me) behaves like a normal adjective. Quello (that, over there) copies the definite article's forms: quel vestito, quello zaino, quella borsa, quei vestiti, quegli zaini, quelle borse.",
+      "examples": [
+       {
+        "it": "Vorrei queste scarpe nella taglia quarantadue.",
+        "en": "I'd like these shoes in size forty-two."
+       },
+       {
+        "it": "Quel negozio è più economico.",
+        "en": "That store is cheaper."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Cliente",
+      "it": "Mi scusi, dov'è la farmacia?",
+      "en": "Excuse me, where is the pharmacy?"
+     },
+     {
+      "speaker": "Vicina",
+      "it": "Vada sempre dritto e giri a sinistra al secondo angolo.",
+      "en": "Go straight ahead and turn left at the second corner."
+     },
+     {
+      "speaker": "Cliente",
+      "it": "È lontana?",
+      "en": "Is it far?"
+     },
+     {
+      "speaker": "Vicina",
+      "it": "No, è molto vicina, a cinque minuti a piedi.",
+      "en": "No, it's very close, five minutes on foot."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Questo libro è ___ interessante di quello.»",
+      "options": [
+       "più",
+       "molto",
+       "quanto"
+      ],
+      "answer": 0,
+      "explain": "Comparison frame: più + adjective + di."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'Better' in Italian (irregular comparative of buono):",
+      "answer": "migliore",
+      "accept": [
+       "migliore"
+      ],
+      "explain": "Buono → migliore; cattivo → peggiore."
+     },
+     {
+      "kind": "choice",
+      "prompt": "'That bag over there' (feminine, far):",
+      "options": [
+       "questa borsa",
+       "quella borsa",
+       "quel borsa"
+      ],
+      "answer": 1,
+      "explain": "Feminine singular: quella borsa."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Giri a ___» (turn right):",
+      "answer": "destra",
+      "accept": [
+       "destra"
+      ],
+      "explain": "Destra = right; sinistra = left."
+     }
+    ]
+   },
+   {
+    "id": "a2-4",
+    "title": "Il tempo e i progetti",
+    "focus": "Weather & talking about plans",
+    "minutes": 15,
+    "intro": "Small talk about il tempo (the weather — the same word as 'time') and weekend plans carries most casual conversation. For plans, Italian leans on the present tense plus a time word (Domani parto), or stare per + infinitive for what is about to happen. Weather uses fare: fa caldo, fa freddo — literally 'it makes heat/cold.'",
+    "vocab": [
+     {
+      "it": "c'è il sole",
+      "en": "it's sunny",
+      "pron": "cheh eel SOH-leh"
+     },
+     {
+      "it": "fa freddo / fa caldo",
+      "en": "it's cold / hot",
+      "pron": "fah FREHD-doh / KAHL-doh"
+     },
+     {
+      "it": "piove",
+      "en": "it's raining",
+      "pron": "PYOH-veh"
+     },
+     {
+      "it": "la nuvola",
+      "en": "the cloud",
+      "pron": "NOO-voh-lah"
+     },
+     {
+      "it": "questo fine settimana",
+      "en": "this weekend",
+      "pron": "FEE-neh seht-tee-MAH-nah"
+     },
+     {
+      "it": "incontrarsi con gli amici",
+      "en": "to meet up with friends",
+      "pron": "een-kohn-TRAHR-see"
+     },
+     {
+      "it": "il programma",
+      "en": "the plan",
+      "pron": "proh-GRAHM-mah"
+     },
+     {
+      "it": "forse",
+      "en": "maybe, perhaps",
+      "pron": "FOR-seh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Present tense for plans, stare per for 'about to'",
+      "body": "With a future time marker, the present tense states plans: Sabato visitiamo i nonni. For something on the verge of happening, use stare per + infinitive: Sto per uscire (I'm about to go out). The true future tense arrives at B1.",
+      "examples": [
+       {
+        "it": "Quest'estate visitiamo la Puglia.",
+        "en": "This summer we're visiting Puglia."
+       },
+       {
+        "it": "Che fai oggi?",
+        "en": "What are you doing today?"
+       }
+      ]
+     },
+     {
+      "title": "Weather with fare, essere, and c'è",
+      "body": "Temperature uses fare: fa caldo, fa fresco, fa bel/brutto tempo. Rain and snow are verbs: piove, nevica. Sunshine and clouds use c'è: c'è il sole, ci sono nuvole. È nuvoloso means it's cloudy.",
+      "examples": [
+       {
+        "it": "Oggi fa molto vento.",
+        "en": "Today it's very windy."
+       },
+       {
+        "it": "In inverno nevica in montagna.",
+        "en": "In winter it snows in the mountains."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Marta",
+      "it": "Che fai questo fine settimana?",
+      "en": "What are you doing this weekend?"
+     },
+     {
+      "speaker": "Andrea",
+      "it": "Se fa bel tempo, vado al mare con degli amici.",
+      "en": "If the weather's good, I'm going to the seaside with some friends."
+     },
+     {
+      "speaker": "Marta",
+      "it": "Dicono che domenica piove.",
+      "en": "They say it's going to rain on Sunday."
+     },
+     {
+      "speaker": "Andrea",
+      "it": "Allora domenica resto a casa e guardo un film.",
+      "en": "Then on Sunday I'll stay home and watch a movie."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "fill",
+      "prompt": "«Sabato noi ___ i nonni» (we're visiting — visitare, present for plans):",
+      "answer": "visitiamo",
+      "accept": [
+       "visitiamo"
+      ],
+      "explain": "Present tense + time word = plan: visitiamo."
+     },
+     {
+      "kind": "choice",
+      "prompt": "'It's sunny' is:",
+      "options": [
+       "È sole",
+       "C'è il sole",
+       "Fa il sole"
+      ],
+      "answer": 1,
+      "explain": "Sunshine uses c'è: C'è il sole."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Domani ___» (it's going to rain — present of piovere used for a forecast):",
+      "options": [
+       "piove",
+       "piovere",
+       "piovendo"
+      ],
+      "answer": 0,
+      "explain": "Piove — weather verbs are used in the third person singular."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'This weekend': «questo ___ settimana»",
+      "answer": "fine",
+      "accept": [
+       "fine"
+      ],
+      "explain": "Il fine settimana (also borrowed as il weekend)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b1",
+  "code": "B1",
+  "name": "Intermedio",
+  "tagline": "Stories with two pasts, opinions, and real conversation.",
+  "lessons": [
+   {
+    "id": "b1-1",
+    "title": "Due passati: passato prossimo e imperfetto",
+    "focus": "Two past tenses — telling stories",
+    "minutes": 25,
+    "intro": "Italian splits the past in two. The passato prossimo moves the story forward — what happened. The imperfetto paints the scene — what was going on, what things were like, what used to happen. Era notte (imperfect, the scene) quando è arrivato (past event) is the rhythm of every Italian story ever told.",
+    "vocab": [
+     {
+      "it": "mentre",
+      "en": "while",
+      "pron": "MEHN-treh"
+     },
+     {
+      "it": "all'improvviso",
+      "en": "suddenly",
+      "pron": "ahl-leem-prohv-VEE-zoh"
+     },
+     {
+      "it": "da bambino",
+      "en": "as a child",
+      "pron": "dah bahm-BEE-noh"
+     },
+     {
+      "it": "sempre",
+      "en": "always",
+      "pron": "SEHM-preh"
+     },
+     {
+      "it": "l'abitudine",
+      "en": "custom, habit",
+      "pron": "lah-bee-TOO-dee-neh"
+     },
+     {
+      "it": "il racconto",
+      "en": "story, tale",
+      "pron": "rahk-KOHN-toh"
+     },
+     {
+      "it": "sognare",
+      "en": "to dream",
+      "pron": "sohn-YAH-reh"
+     },
+     {
+      "it": "il quartiere",
+      "en": "neighborhood",
+      "pron": "kwahr-TYEH-reh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "The imperfetto",
+      "body": "Regular endings replace the infinitive ending: -avo (parlavo), -evo (leggevo), -ivo (dormivo) — the same endings for every person except noi/voi (-avamo/-avate, etc.). Only essere is irregular: ero, eri, era, eravamo, eravate, erano. Use it for descriptions, ages, times, weather in the past, and repeated habits.",
+      "examples": [
+       {
+        "it": "Da bambino, giocavo in strada ogni giorno.",
+        "en": "As a child, I used to play in the street every day."
+       },
+       {
+        "it": "C'era il sole e la piazza era piena.",
+        "en": "It was sunny and the square was full."
+       }
+      ]
+     },
+     {
+      "title": "Choosing between the two pasts",
+      "body": "Ask of each verb: does it advance the plot (passato prossimo) or set the scene (imperfetto)? An ongoing action interrupted takes imperfetto + quando/mentre + passato prossimo: Cucinavo quando ha suonato il telefono.",
+      "examples": [
+       {
+        "it": "Leggevo il giornale quando è entrato mio fratello.",
+        "en": "I was reading the paper when my brother came in."
+       },
+       {
+        "it": "L'esame era difficile, ma l'ho superato.",
+        "en": "The exam was hard (scene), but I passed it (event)."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Nonna",
+      "it": "Quando ero giovane, questo quartiere era molto tranquillo.",
+      "en": "When I was young, this neighborhood was very quiet."
+     },
+     {
+      "speaker": "Nipote",
+      "it": "E che cosa facevi nei fine settimana?",
+      "en": "And what did you do on weekends?"
+     },
+     {
+      "speaker": "Nonna",
+      "it": "Andavamo al fiume con gli amici. Un giorno, mentre nuotavamo, è cominciato un temporale terribile.",
+      "en": "We used to go to the river with friends. One day, while we were swimming, a terrible storm began."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Da bambina, ___ al parco ogni giorno» (habitual past):",
+      "options": [
+       "sono andata",
+       "andavo",
+       "andai"
+      ],
+      "answer": 1,
+      "explain": "Repeated habits in the past take the imperfetto: andavo."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«___ le otto quando siamo usciti» (It was eight o'clock — essere, imperfetto):",
+      "answer": "erano",
+      "accept": [
+       "erano"
+      ],
+      "explain": "Times in the past use the imperfetto of essere: erano le otto."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Leggevo quando all'improvviso ___ il telefono.»",
+      "options": [
+       "suonava",
+       "ha suonato",
+       "suona"
+      ],
+      "answer": 1,
+      "explain": "The interrupting event takes the passato prossimo: ha suonato."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Mentre ___ (cucinare, io, imperfetto), ascoltavo la musica.»",
+      "answer": "cucinavo",
+      "accept": [
+       "cucinavo"
+      ],
+      "explain": "Ongoing background action: imperfetto — cucinavo."
+     }
+    ]
+   },
+   {
+    "id": "b1-2",
+    "title": "Dare ordini: l'imperativo",
+    "focus": "Commands & instructions",
+    "minutes": 20,
+    "intro": "Recipes, directions, advice, and signage all run on commands. The friendly tu command is easy: for -are verbs swap the ending (parla!), for -ere/-ire keep the present stem (leggi!, dormi!). The Lei form borrows from the subjunctive — which is why this lesson is the natural doorway to B2.",
+    "vocab": [
+     {
+      "it": "guarda",
+      "en": "look / listen (hey)",
+      "pron": "GWAHR-dah"
+     },
+     {
+      "it": "stai attento",
+      "en": "be careful",
+      "pron": "sty aht-TEHN-toh"
+     },
+     {
+      "it": "seguimi",
+      "en": "follow me",
+      "pron": "SEH-gwee-mee"
+     },
+     {
+      "it": "la ricetta",
+      "en": "recipe",
+      "pron": "ree-CHEHT-tah"
+     },
+     {
+      "it": "aggiungere",
+      "en": "to add",
+      "pron": "ah-JOON-jeh-reh"
+     },
+     {
+      "it": "mescolare",
+      "en": "to mix",
+      "pron": "meh-skoh-LAH-reh"
+     },
+     {
+      "it": "piano",
+      "en": "slowly, gently",
+      "pron": "PYAH-noh"
+     },
+     {
+      "it": "subito",
+      "en": "right away",
+      "pron": "SOO-bee-toh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Tu commands",
+      "body": "Affirmative tu commands: -are → -a (parla!), -ere/-ire → -i (leggi!, apri!). Five short irregulars: da' (dare), di' (dire), fa' (fare), sta' (stare), va' (andare). Negative tu commands use non + infinitive: Non parlare! Pronouns attach to affirmative commands: Dimmi, Guardami.",
+      "examples": [
+       {
+        "it": "Fa' i compiti prima di cena.",
+        "en": "Do your homework before dinner."
+       },
+       {
+        "it": "Passami il sale, per favore.",
+        "en": "Pass me the salt, please."
+       }
+      ]
+     },
+     {
+      "title": "Lei and voi commands",
+      "body": "Formal Lei commands flip the vowel: -are → -i (parli!), -ere/-ire → -a (legga!, apra!). Pronouns go before formal commands: Mi dica, Lo prenda. Voi commands simply use the voi present form: parlate, leggete.",
+      "examples": [
+       {
+        "it": "Non arrivare tardi.",
+        "en": "Don't arrive late. (tu, negative)"
+       },
+       {
+        "it": "Signora, prenda la prima strada a destra.",
+        "en": "Ma'am, take the first street on the right. (Lei)"
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Cuoco",
+      "it": "Prima, tagli la cipolla a pezzi piccoli.",
+      "en": "First, cut the onion into small pieces."
+     },
+     {
+      "speaker": "Allievo",
+      "it": "E dopo?",
+      "en": "And then?"
+     },
+     {
+      "speaker": "Cuoco",
+      "it": "Aggiunga il pomodoro e mescoli tutto. Non metta il sale adesso.",
+      "en": "Add the tomato and mix everything. Don't add the salt yet."
+     },
+     {
+      "speaker": "Allievo",
+      "it": "Per quanto tempo lo cucino?",
+      "en": "How long do I cook it?"
+     },
+     {
+      "speaker": "Cuoco",
+      "it": "Dieci minuti. E stia attento all'olio caldo.",
+      "en": "Ten minutes. And be careful with the hot oil."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "Tu command of parlare:",
+      "options": [
+       "Parli",
+       "Parla",
+       "Parlate"
+      ],
+      "answer": 1,
+      "explain": "The tu command of -are verbs ends in -a: parla!"
+     },
+     {
+      "kind": "fill",
+      "prompt": "«___ la verità!» (Tell the truth! — dire, irregular tu command):",
+      "answer": "di'",
+      "accept": [
+       "di'",
+       "di"
+      ],
+      "explain": "Dire's command is di' — one of the five short irregulars."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Don't eat that!» (tu, negative):",
+      "options": [
+       "Non mangi quello",
+       "Non mangiare quello",
+       "Non mangia quello"
+      ],
+      "answer": 1,
+      "explain": "Negative tu commands use non + infinitive: Non mangiare!"
+     },
+     {
+      "kind": "fill",
+      "prompt": "«___ attento» (Be careful — stare):",
+      "answer": "stai",
+      "accept": [
+       "stai",
+       "sta'"
+      ],
+      "explain": "Stare → sta' (or stai): Sta' attento!"
+     }
+    ]
+   },
+   {
+    "id": "b1-3",
+    "title": "Opinioni e discussioni",
+    "focus": "Giving opinions, agreeing & disagreeing",
+    "minutes": 20,
+    "intro": "B1 is where Italian stops being transactional and becomes conversational — and Italians love a good discussione. The opinion toolkit — secondo me, credo che, mi sembra che, sono d'accordo, non sono d'accordo — plus softeners like beh, insomma, and in realtà lets you hold your own.",
+    "vocab": [
+     {
+      "it": "secondo me…",
+      "en": "in my opinion…",
+      "pron": "seh-KOHN-doh meh"
+     },
+     {
+      "it": "mi sembra che…",
+      "en": "it seems to me that…",
+      "pron": "mee SEHM-brah keh"
+     },
+     {
+      "it": "sono d'accordo",
+      "en": "I agree",
+      "pron": "SOH-noh dahk-KOR-doh"
+     },
+     {
+      "it": "tuttavia",
+      "en": "however",
+      "pron": "toot-tah-VEE-ah"
+     },
+     {
+      "it": "inoltre",
+      "en": "besides, furthermore",
+      "pron": "ee-NOHL-treh"
+     },
+     {
+      "it": "da un lato… dall'altro",
+      "en": "on one hand… on the other",
+      "pron": "dah oon LAH-toh"
+     },
+     {
+      "it": "in realtà",
+      "en": "actually, in fact",
+      "pron": "een reh-ahl-TAH"
+     },
+     {
+      "it": "dipende",
+      "en": "it depends",
+      "pron": "dee-PEHN-deh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Opinion + indicative (for now)",
+      "body": "After affirmative opinion verbs in everyday speech (credo che, penso che, mi sembra che), the next verb often stays in the indicative: Credo che è una buona idea. Careful Italian prefers the subjunctive here: Credo che sia una buona idea. You'll meet it properly in the next level.",
+      "examples": [
+       {
+        "it": "Penso che l'italiano sia più musicale del tedesco.",
+        "en": "I think Italian is more musical than German."
+       },
+       {
+        "it": "Mi sembra che tu abbia ragione.",
+        "en": "I think you're right. (abbia = subjunctive of avere)"
+       }
+      ]
+     },
+     {
+      "title": "Connectors that structure an argument",
+      "body": "Prima di tutto (first of all), inoltre (moreover), tuttavia (however), perciò (therefore), in conclusione (in conclusion). Stringing these together is what makes speech sound organized instead of choppy.",
+      "examples": [
+       {
+        "it": "Il piano è caro; tuttavia, vale la pena.",
+        "en": "The plan is expensive; however, it's worth it."
+       },
+       {
+        "it": "Non ha studiato; perciò non ha superato l'esame.",
+        "en": "He didn't study; that's why he didn't pass the exam."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Giorgio",
+      "it": "Secondo me, vivere in centro è meglio che vivere in periferia.",
+      "en": "In my opinion, living downtown is better than living in the suburbs."
+     },
+     {
+      "speaker": "Anna",
+      "it": "Sono d'accordo in parte. Il centro è più vivo, tuttavia è molto più caro.",
+      "en": "I partly agree. Downtown is livelier; however, it's much more expensive."
+     },
+     {
+      "speaker": "Giorgio",
+      "it": "In realtà dipende dal lavoro che fai.",
+      "en": "Actually it depends on the job you have."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«___ d'accordo con te» (I agree with you):",
+      "options": [
+       "Sono",
+       "Ho",
+       "Faccio"
+      ],
+      "answer": 0,
+      "explain": "Agreement uses essere: Sono d'accordo."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'In my opinion' in Italian: «___ me»",
+      "answer": "secondo",
+      "accept": [
+       "secondo"
+      ],
+      "explain": "Secondo me — the classic opinion opener."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Credo che il treno ___ più veloce.» (careful Italian — subjunctive of essere)",
+      "options": [
+       "è",
+       "sia",
+       "essere"
+      ],
+      "answer": 1,
+      "explain": "After credo che, careful Italian uses the subjunctive: sia."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Mi ___ che è tardi» (It seems to me):",
+      "answer": "sembra",
+      "accept": [
+       "sembra"
+      ],
+      "explain": "Mi sembra che… — sembrare works like piacere."
+     }
+    ]
+   },
+   {
+    "id": "b1-4",
+    "title": "La salute e il corpo",
+    "focus": "Health, fare male & talking about recent events",
+    "minutes": 20,
+    "intro": "At the doctor's office, Italian uses fare male — 'to do harm' — to say what hurts: Mi fa male la testa, Mi fanno male i piedi. Pair it with the passato prossimo for 'I have eaten/taken…' and you can handle a pharmacy visit anywhere in Italy — farmacie, with their green crosses, also give excellent free advice.",
+    "vocab": [
+     {
+      "it": "mi fa male la testa",
+      "en": "my head hurts",
+      "pron": "mee fah MAH-leh lah TEH-stah"
+     },
+     {
+      "it": "la febbre",
+      "en": "fever",
+      "pron": "FEHB-breh"
+     },
+     {
+      "it": "la tosse",
+      "en": "cough",
+      "pron": "TOHS-seh"
+     },
+     {
+      "it": "la farmacia",
+      "en": "pharmacy",
+      "pron": "fahr-mah-CHEE-ah"
+     },
+     {
+      "it": "la pastiglia",
+      "en": "pill",
+      "pron": "pah-STEEL-yah"
+     },
+     {
+      "it": "riposare",
+      "en": "to rest",
+      "pron": "ree-poh-ZAH-reh"
+     },
+     {
+      "it": "l'appuntamento",
+      "en": "appointment",
+      "pron": "lahp-poon-tah-MEHN-toh"
+     },
+     {
+      "it": "guarire",
+      "en": "to get better / recover",
+      "pron": "gwah-REE-reh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Fare male — what hurts",
+      "body": "Like piacere: fa male for one body part, fanno male for several. The part keeps its article (not the possessive): Mi fa male lo stomaco, not *il mio stomaco. Add the person in front: A Giovanni fanno male i denti.",
+      "examples": [
+       {
+        "it": "Mi fanno male i piedi dopo tanto camminare.",
+        "en": "My feet hurt after walking so much."
+       },
+       {
+        "it": "Ti fa male la gola?",
+        "en": "Does your throat hurt?"
+       }
+      ]
+     },
+     {
+      "title": "Da quanto tempo? — since and for",
+      "body": "For something still true now, Italian uses the present tense with da: Studio l'italiano da due anni (I've been studying Italian for two years). English reaches for the perfect; Italian stays in the present because the action hasn't finished.",
+      "examples": [
+       {
+        "it": "Da quanto tempo hai la tosse?",
+        "en": "How long have you had the cough?"
+       },
+       {
+        "it": "Aspetto da venti minuti.",
+        "en": "I've been waiting for twenty minutes."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Farmacista",
+      "it": "Buongiorno. Come posso aiutarla?",
+      "en": "Good morning. How can I help you?"
+     },
+     {
+      "speaker": "Paziente",
+      "it": "Mi fa molto male la gola e ho un po' di febbre.",
+      "en": "My throat hurts a lot and I have a slight fever."
+     },
+     {
+      "speaker": "Farmacista",
+      "it": "Ha preso qualcosa per il dolore?",
+      "en": "Have you taken anything for the pain?"
+     },
+     {
+      "speaker": "Paziente",
+      "it": "No, non ancora.",
+      "en": "No, not yet."
+     },
+     {
+      "speaker": "Farmacista",
+      "it": "Prenda queste pastiglie ogni otto ore e riposi.",
+      "en": "Take these pills every eight hours and rest."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Mi ___ male i denti» (my teeth hurt):",
+      "options": [
+       "fa",
+       "fanno",
+       "faccio"
+      ],
+      "answer": 1,
+      "explain": "Plural body part → fanno male."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Studio l'italiano ___ due anni» (I've been studying for two years):",
+      "answer": "da",
+      "accept": [
+       "da"
+      ],
+      "explain": "Ongoing-until-now duration uses present tense + da."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Ho ___ la medicina?» — have you taken it: the participle of prendere is:",
+      "options": [
+       "prenduto",
+       "preso",
+       "prendendo"
+      ],
+      "answer": 1,
+      "explain": "Irregular: preso. Ha preso la medicina = She's taken the medicine."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'Pharmacy' in Italian: «la ___»",
+      "answer": "farmacia",
+      "accept": [
+       "farmacia"
+      ],
+      "explain": "La farmacia — look for the green cross."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "b2",
+  "code": "B2",
+  "name": "Intermedio avanzato",
+  "tagline": "The subjunctive, hypotheticals, and fluent argument.",
+  "lessons": [
+   {
+    "id": "b2-1",
+    "title": "Il congiuntivo: desideri ed emozioni",
+    "focus": "The present subjunctive — wishes, doubts, emotions",
+    "minutes": 30,
+    "intro": "The congiuntivo is Italian's mood of the not-yet-real: wishes, emotions, doubts, and opinions aimed at someone else's actions. The trigger formula is a main clause + che + a change of subject: Voglio che tu venga. Same subject? Stay with the infinitive: Voglio venire. It is the single biggest step from 'getting by' to speaking Italian well — native speakers use it constantly.",
+    "vocab": [
+     {
+      "it": "spero che…",
+      "en": "I hope that…",
+      "pron": "SPEH-roh keh"
+     },
+     {
+      "it": "è importante che…",
+      "en": "it's important that…",
+      "pron": "eh eem-pohr-TAHN-teh keh"
+     },
+     {
+      "it": "dubito che…",
+      "en": "I doubt that…",
+      "pron": "DOO-bee-toh keh"
+     },
+     {
+      "it": "sono contento che…",
+      "en": "I'm glad that…",
+      "pron": "kohn-TEHN-toh keh"
+     },
+     {
+      "it": "magari sì",
+      "en": "if only! / I wish!",
+      "pron": "mah-GAH-ree see"
+     },
+     {
+      "it": "è possibile che…",
+      "en": "it's possible that…",
+      "pron": "eh pohs-SEE-bee-leh keh"
+     },
+     {
+      "it": "ti consiglio di…",
+      "en": "I advise you to…",
+      "pron": "tee kohn-SEEL-yoh dee"
+     },
+     {
+      "it": "benché",
+      "en": "although",
+      "pron": "behn-KEH"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Forming the present subjunctive",
+      "body": "Swap the infinitive ending: -are → -i (parli, parli, parli, parliamo, parliate, parlino), -ere/-ire → -a (legga, dorma). The io/tu/lui forms are identical, so pronouns do more work. The big irregulars: sia (essere), abbia (avere), vada (andare), faccia (fare), possa (potere), voglia (volere), debba (dovere), sappia (sapere).",
+      "examples": [
+       {
+        "it": "Spero che tu abbia un buon viaggio.",
+        "en": "I hope you have a good trip."
+       },
+       {
+        "it": "È importante che studiamo ogni giorno.",
+        "en": "It's important that we study every day."
+       }
+      ]
+     },
+     {
+      "title": "When the subjunctive fires",
+      "body": "After verbs of wanting, hoping, doubting, fearing, and feeling (volere che, sperare che, dubitare che, avere paura che, essere contento che) and impersonal expressions (è possibile che, bisogna che). Certainty keeps the indicative: È vero che viene domani.",
+      "examples": [
+       {
+        "it": "Dubito che lui venga alla festa.",
+        "en": "I doubt he'll come to the party. (doubt → subjunctive)"
+       },
+       {
+        "it": "È sicuro che il treno arriva alle sei.",
+        "en": "It's certain the train arrives at six. (certainty → indicative)"
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Madre",
+      "it": "Spero che tu telefoni quando arrivi.",
+      "en": "I hope you call when you arrive."
+     },
+     {
+      "speaker": "Figlia",
+      "it": "Certo. Vuoi che ti porti qualcosa?",
+      "en": "Of course. Do you want me to bring you something?"
+     },
+     {
+      "speaker": "Madre",
+      "it": "Ti consiglio di riposare durante il volo. E magari fa bel tempo.",
+      "en": "I advise you to rest during the flight. And hopefully the weather's good."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Spero che tu ___ bene» (stare, subjunctive):",
+      "options": [
+       "stai",
+       "stia",
+       "stare"
+      ],
+      "answer": 1,
+      "explain": "Stare's subjunctive: stia. Spero che tu stia bene."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Voglio che lui ___ la verità» (dire, subjunctive):",
+      "answer": "dica",
+      "accept": [
+       "dica"
+      ],
+      "explain": "Dire → dica (from the old infinitive dicere)."
+     },
+     {
+      "kind": "choice",
+      "prompt": "Which sentence uses the subjunctive correctly?",
+      "options": [
+       "È vero che lui venga domani.",
+       "Dubito che lui venga domani.",
+       "So che lui venga domani."
+      ],
+      "answer": 1,
+      "explain": "Doubt (dubito che) triggers the subjunctive; certainty (è vero che, so che) keeps the indicative."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«È possibile che loro ___ in ritardo» (essere, subjunctive):",
+      "answer": "siano",
+      "accept": [
+       "siano"
+      ],
+      "explain": "Essere's subjunctive plural: siano."
+     }
+    ]
+   },
+   {
+    "id": "b2-2",
+    "title": "Il futuro e le ipotesi",
+    "focus": "The future tense & if-clauses",
+    "minutes": 25,
+    "intro": "The futuro semplice does double duty in Italian: it states what will happen, and it guesses at the present — Saranno le tre ('It must be about three'), Avrà trent'anni ('She's probably thirty'). Add the condizionale for 'would' and you can build the full hypothetical machinery: Se avessi tempo, viaggerei.",
+    "vocab": [
+     {
+      "it": "domani",
+      "en": "tomorrow",
+      "pron": "doh-MAH-nee"
+     },
+     {
+      "it": "il prossimo anno",
+      "en": "next year",
+      "pron": "PROHS-see-moh AHN-noh"
+     },
+     {
+      "it": "probabilmente",
+      "en": "probably",
+      "pron": "proh-bah-beel-MEHN-teh"
+     },
+     {
+      "it": "chissà",
+      "en": "who knows",
+      "pron": "kees-SAH"
+     },
+     {
+      "it": "avere intenzione di",
+      "en": "to intend to",
+      "pron": "een-tehn-TSYOH-neh"
+     },
+     {
+      "it": "prima o poi",
+      "en": "sooner or later",
+      "pron": "PREE-mah oh poy"
+     },
+     {
+      "it": "nel caso che",
+      "en": "in case",
+      "pron": "nehl KAH-zoh keh"
+     },
+     {
+      "it": "il sogno",
+      "en": "the dream",
+      "pron": "SOHN-yoh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Forming the future",
+      "body": "Drop the final -e of the infinitive and add -ò, -ai, -à, -emo, -ete, -anno; -are verbs first change a → e (parlerò). Stems contract in common verbs: avr- (avere), sar- (essere), far- (fare), andr- (andare), potr- (potere), vorr- (volere), dovr- (dovere), vedr- (vedere).",
+      "examples": [
+       {
+        "it": "L'anno prossimo andremo in Sicilia.",
+        "en": "Next year we'll go to Sicily."
+       },
+       {
+        "it": "Ti telefonerò appena arrivo.",
+        "en": "I'll call you as soon as I arrive. (Italian uses the future after appena/quando for future events)"
+       }
+      ]
+     },
+     {
+      "title": "If-clauses: se + tense pairs",
+      "body": "Real conditions: se + present/future — Se pioverà, resteremo a casa. Unreal present conditions: se + imperfect subjunctive, main clause in the conditional — Se avessi più tempo, imparerei il pianoforte. The imperfect subjunctive is regular: parlassi, leggessi, dormissi (essere: fossi).",
+      "examples": [
+       {
+        "it": "Se fossi ricco, comprerei una casa in Toscana.",
+        "en": "If I were rich, I'd buy a house in Tuscany."
+       },
+       {
+        "it": "Se studi, supererai l'esame.",
+        "en": "If you study, you'll pass the exam."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Elena",
+      "it": "Che cosa farai dopo l'università?",
+      "en": "What will you do after university?"
+     },
+     {
+      "speaker": "Davide",
+      "it": "Probabilmente cercherò lavoro a Milano. Ma se potessi, aprirei un piccolo ristorante.",
+      "en": "I'll probably look for work in Milan. But if I could, I'd open a small restaurant."
+     },
+     {
+      "speaker": "Elena",
+      "it": "Chissà — magari un giorno lo farai davvero.",
+      "en": "Who knows — maybe one day you really will."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "fill",
+      "prompt": "«Domani noi ___ a Roma» (andare, future):",
+      "answer": "andremo",
+      "accept": [
+       "andremo"
+      ],
+      "explain": "Andare's future stem is andr-: andremo."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Se ___ tempo, ti aiuterei.» (unreal condition — imperfect subjunctive of avere)",
+      "options": [
+       "avrei",
+       "avessi",
+       "ho"
+      ],
+      "answer": 1,
+      "explain": "Se + imperfect subjunctive (avessi) pairs with the conditional (aiuterei)."
+     },
+     {
+      "kind": "choice",
+      "prompt": "«Saranno le tre» most likely means:",
+      "options": [
+       "It will be three o'clock (tomorrow)",
+       "It must be about three o'clock",
+       "They were three"
+      ],
+      "answer": 1,
+      "explain": "The future of probability: Italian guesses the present with the future tense."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Lui ___ medico» (he will be — essere, future):",
+      "answer": "sarà",
+      "accept": [
+       "sarà",
+       "sara"
+      ],
+      "explain": "Essere's future stem is sar-: sarà."
+     }
+    ]
+   },
+   {
+    "id": "b2-3",
+    "title": "Pronomi combinati e la forma passiva",
+    "focus": "Combined pronouns & the passive",
+    "minutes": 25,
+    "intro": "B2 polish is mostly about pronouns stacking up — Te lo dico (I'm telling it to you), Gliel'ho dato (I gave it to her) — and about the passive voice you'll meet in every newspaper: La casa fu costruita nel 1600. Master these two and your Italian stops sounding translated.",
+    "vocab": [
+     {
+      "it": "te lo dico",
+      "en": "I'm telling it to you",
+      "pron": "teh loh DEE-koh"
+     },
+     {
+      "it": "glielo",
+      "en": "it to him/her/them (combined)",
+      "pron": "LYEH-loh"
+     },
+     {
+      "it": "me ne",
+      "en": "some of it to me / about it",
+      "pron": "meh neh"
+     },
+     {
+      "it": "ce l'ho",
+      "en": "I have it (on me)",
+      "pron": "cheh loh"
+     },
+     {
+      "it": "è stato costruito",
+      "en": "it was built",
+      "pron": "stah-toh koh-stroo-EE-toh"
+     },
+     {
+      "it": "viene parlato",
+      "en": "it is spoken (venire passive)",
+      "pron": "VYEH-neh pahr-LAH-toh"
+     },
+     {
+      "it": "si dice che",
+      "en": "it is said that / they say",
+      "pron": "see DEE-cheh keh"
+     },
+     {
+      "it": "dappertutto",
+      "en": "everywhere",
+      "pron": "dahp-pehr-TOOT-toh"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Combined pronouns",
+      "body": "Indirect before direct: mi/ti/ci/vi become me/te/ce/ve, and gli/le/Le all become glie-: me lo, te la, ce li, glielo, gliela, glieli. Ne slots in last: Te ne parlo domani (I'll talk to you about it). With infinitives and commands they attach: Voglio dirtelo, Dimmelo!",
+      "examples": [
+       {
+        "it": "Ti ho mandato la foto. — Sì, me l'hai mandata ieri.",
+        "en": "\"I sent you the photo.\" \"Yes, you sent it to me yesterday.\" (mandata agrees with la foto)"
+       },
+       {
+        "it": "Gliel'ho già detto due volte.",
+        "en": "I've already told it to him twice."
+       }
+      ]
+     },
+     {
+      "title": "The passive and si passivante",
+      "body": "Formal passive: essere/venire + participle, agreeing with the subject — Il ponte fu costruito dai Romani; In Italia si parlano molti dialetti uses si passivante, the everyday alternative: Si vendono case (Houses for sale). Venire works only in simple tenses: viene pubblicato ogni giorno.",
+      "examples": [
+       {
+        "it": "La Divina Commedia fu scritta da Dante.",
+        "en": "The Divine Comedy was written by Dante."
+       },
+       {
+        "it": "Qui si parla italiano.",
+        "en": "Italian is spoken here."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Marco",
+      "it": "Hai dato le chiavi a Sara?",
+      "en": "Did you give the keys to Sara?"
+     },
+     {
+      "speaker": "Luisa",
+      "it": "Sì, gliele ho date stamattina. Le aveva dimenticate ieri.",
+      "en": "Yes, I gave them to her this morning. She'd forgotten them yesterday."
+     },
+     {
+      "speaker": "Marco",
+      "it": "E il documento? L'hai mandato al direttore?",
+      "en": "And the document? Did you send it to the director?"
+     },
+     {
+      "speaker": "Luisa",
+      "it": "Te l'ho detto: gliel'ho mandato ieri sera.",
+      "en": "I told you: I sent it to him yesterday evening."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Do you want the book? ___ do domani.» (I'll give it to you)",
+      "options": [
+       "Ti lo",
+       "Te lo",
+       "Lo ti"
+      ],
+      "answer": 1,
+      "explain": "Ti becomes te before lo: Te lo do domani."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Ho dato il regalo a Maria» → «___ ho dato» (I gave it to her):",
+      "answer": "glielo",
+      "accept": [
+       "glielo",
+       "glie lo"
+      ],
+      "explain": "A lei + lo fuse into glielo."
+     },
+     {
+      "kind": "choice",
+      "prompt": "Which is the correct passive?",
+      "options": [
+       "Il romanzo è stato scritto da Manzoni.",
+       "Il romanzo ha stato scritto da Manzoni.",
+       "Il romanzo è scritto stato da Manzoni."
+      ],
+      "answer": 0,
+      "explain": "Passive = essere + participle; in compound tenses: è stato scritto."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Qui ___ parla italiano» (Italian is spoken here — si passivante):",
+      "answer": "si",
+      "accept": [
+       "si"
+      ],
+      "explain": "Si + third person = the everyday passive: Qui si parla italiano."
+     }
+    ]
+   },
+   {
+    "id": "b2-4",
+    "title": "Discutere e convincere",
+    "focus": "Fluent argument, connectors & nuance",
+    "minutes": 25,
+    "intro": "At B2 you win arguments with architecture, not volume: frame (in primo luogo), concede (è vero che… ma), pivot (ciò nonostante), and conclude (in definitiva). Italian also loves its discourse particles — allora, dunque, comunque, infatti — which buy you thinking time and make your speech sound native rather than assembled.",
+    "vocab": [
+     {
+      "it": "in primo luogo",
+      "en": "first of all",
+      "pron": "een PREE-moh LWOH-goh"
+     },
+     {
+      "it": "ciò nonostante",
+      "en": "nevertheless",
+      "pron": "choh noh-noh-STAHN-teh"
+     },
+     {
+      "it": "infatti",
+      "en": "in fact, indeed",
+      "pron": "een-FAHT-tee"
+     },
+     {
+      "it": "in definitiva",
+      "en": "ultimately, in short",
+      "pron": "een deh-fee-nee-TEE-vah"
+     },
+     {
+      "it": "vale la pena",
+      "en": "it's worth it",
+      "pron": "VAH-leh lah PEH-nah"
+     },
+     {
+      "it": "avere senso",
+      "en": "to make sense",
+      "pron": "ah-VEH-reh SEHN-soh"
+     },
+     {
+      "it": "per quanto riguarda",
+      "en": "as far as … is concerned",
+      "pron": "pehr KWAHN-toh ree-GWAHR-dah"
+     },
+     {
+      "it": "in fin dei conti",
+      "en": "after all, when all is said and done",
+      "pron": "een feen day KOHN-tee"
+     }
+    ],
+    "grammar": [
+     {
+      "title": "Concession: anche se, benché, nonostante",
+      "body": "Anche se + indicative states a fact: Anche se piove, esco. Benché/sebbene/nonostante + subjunctive concedes more formally: Benché piova, esco. Pur + gerund compresses it: Pur sapendo la verità, tacque (Though knowing the truth, he stayed silent).",
+      "examples": [
+       {
+        "it": "Benché sia stanco, continua a lavorare.",
+        "en": "Although he's tired, he keeps working."
+       },
+       {
+        "it": "Nonostante tutto, ce l'abbiamo fatta.",
+        "en": "Despite everything, we made it."
+       }
+      ]
+     },
+     {
+      "title": "Ce la fare, andarsene — pronominal verbs",
+      "body": "A family of verbs carries built-in pronouns: farcela (to manage it), andarsene (to leave/go away), cavarsela (to get by), prendersela (to take offense), avercela con qualcuno (to have it in for someone). They conjugate with the pronouns fused in: Me ne vado, Ce l'ho fatta.",
+      "examples": [
+       {
+        "it": "Non ce la faccio più!",
+        "en": "I can't take it anymore!"
+       },
+       {
+        "it": "Se l'è presa per niente.",
+        "en": "He took offense over nothing."
+       }
+      ]
+     }
+    ],
+    "dialogue": [
+     {
+      "speaker": "Professore",
+      "it": "Per quanto riguarda i trasporti, la città ha fatto progressi?",
+      "en": "As far as transport is concerned, has the city made progress?"
+     },
+     {
+      "speaker": "Studentessa",
+      "it": "In primo luogo, sì: è vero che le biciclette sono aumentate. Ciò nonostante, il traffico resta un problema.",
+      "en": "First of all, yes: it's true that bicycles have increased. Nevertheless, traffic remains a problem."
+     },
+     {
+      "speaker": "Professore",
+      "it": "E in definitiva, la sua conclusione?",
+      "en": "And ultimately, your conclusion?"
+     },
+     {
+      "speaker": "Studentessa",
+      "it": "Che vale la pena investire ancora: in fin dei conti, i risultati si vedono.",
+      "en": "That it's worth investing more: after all, the results are visible."
+     }
+    ],
+    "exercises": [
+     {
+      "kind": "choice",
+      "prompt": "«Benché ___ ricco, vive modestamente.» (subjunctive of essere)",
+      "options": [
+       "è",
+       "sia",
+       "fosse"
+      ],
+      "answer": 1,
+      "explain": "Benché takes the present subjunctive here: sia."
+     },
+     {
+      "kind": "fill",
+      "prompt": "«Non ce la ___ più!» (I can't manage anymore — farcela, io):",
+      "answer": "faccio",
+      "accept": [
+       "faccio"
+      ],
+      "explain": "Farcela: ce la faccio, ce la fai, ce la fa…"
+     },
+     {
+      "kind": "choice",
+      "prompt": "«___ tutto, siamo riusciti.» (despite everything — the fixed expression)",
+      "options": [
+       "Nonostante",
+       "Infatti",
+       "Dunque"
+      ],
+      "answer": 0,
+      "explain": "Nonostante tutto = despite everything."
+     },
+     {
+      "kind": "fill",
+      "prompt": "'It's worth it' in Italian: «___ la pena»",
+      "answer": "vale",
+      "accept": [
+       "vale"
+      ],
+      "explain": "Vale la pena — literally 'it's worth the effort.'"
+     }
+    ]
+   }
+  ]
+ }
+];
+/* ============ APP ============ */
+const ALL_LESSONS=[]; LEVELS.forEach(lvl=>lvl.lessons.forEach(l=>ALL_LESSONS.push(Object.assign({},l,{level:lvl}))));
+const ALL_CARDS=[]; ALL_LESSONS.forEach(l=>l.vocab.forEach((v,i)=>ALL_CARDS.push({id:l.id+"-v"+i,it:v.it,en:v.en,pron:v.pron,lesson:l.id,level:l.level.code})));
+const FILL_ANSWERS=[]; ALL_LESSONS.forEach(l=>l.exercises.forEach(e=>{if(e.kind==="fill")FILL_ANSWERS.push(e.answer)}));
+const QUIZ_POOL=[];
+ALL_LESSONS.forEach(l=>l.exercises.forEach((e,ei)=>{
+  if(e.kind==="choice")QUIZ_POOL.push({q:e.prompt,opts:e.options.slice(),ans:e.options[e.answer],explain:e.explain,lesson:l.id});
+  else{
+    const others=FILL_ANSWERS.filter(a=>a!==e.answer);
+    const d1=others[Math.abs(e.answer.length*7+ei*3)%others.length];
+    let d2=others[Math.abs(e.answer.length*13+ei*5+2)%others.length]; if(d2===d1)d2=others[(others.indexOf(d1)+3)%others.length];
+    QUIZ_POOL.push({q:e.prompt+" (fill in the blank)",opts:[e.answer,d1,d2],ans:e.answer,explain:e.explain,lesson:l.id});
+  }
+}));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cardState=store.get("it101-cards",{});
+let lessonDone=store.get("it101-lessons",{});
+function saveCards(){store.set("it101-cards",cardState)} function saveLessons(){store.set("it101-lessons",lessonDone)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function speak(text){
+  try{
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="it-IT"; u.rate=0.75;
+    const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().indexOf("it")===0);
+    if(vs.length)u.voice=vs[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+if("speechSynthesis" in window){speechSynthesis.getVoices();}
+function speakSeq(texts,i){
+  i=i||0; if(i>=texts.length)return;
+  try{
+    const u=new SpeechSynthesisUtterance(texts[i]); u.lang="it-IT"; u.rate=0.75;
+    const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().indexOf("it")===0);
+    if(vs.length)u.voice=vs[0];
+    u.onend=function(){speakSeq(texts,i+1)};
+    if(i===0)speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function showView(v){
+  ["lessons","lesson","cards","quiz"].forEach(x=>{document.getElementById("view-"+x).style.display="none"});
+  document.getElementById("view-"+v).style.display="block";
+  ["lessons","cards","quiz"].forEach(x=>document.getElementById("tab-"+x).classList.toggle("active",x===v||(v==="lesson"&&x==="lessons")));
+  window.scrollTo(0,0);
+}
+function renderLessons(){
+  const el=document.getElementById("view-lessons");
+  const doneCount=Object.keys(lessonDone).length;
+  let h='<p class="muted">Your progress: <b>'+doneCount+' / '+ALL_LESSONS.length+'</b> lessons completed.</p><div class="prog"><i style="width:'+Math.round(doneCount/ALL_LESSONS.length*100)+'%"></i></div>';
+  LEVELS.forEach(lvl=>{
+    h+='<h2 class="level">'+lvl.code+' · '+esc(lvl.name)+'</h2><p class="tagline">'+esc(lvl.tagline)+'</p>';
+    lvl.lessons.forEach(l=>{
+      h+='<div class="lesson-card" onclick="openLesson(\''+l.id+'\')"><div><div class="t">'+esc(l.title)+'</div><div class="s">'+esc(l.focus)+' · ~'+l.minutes+' min · '+l.vocab.length+' words</div></div>'+(lessonDone[l.id]?'<span class="done-badge">✓ Done</span>':'')+'</div>';
+    });
+  });
+  el.innerHTML=h;
+}
+function findLesson(id){return ALL_LESSONS.find(l=>l.id===id)}
+function openLesson(id){
+  const l=findLesson(id);
+  let h='<button class="backbtn" onclick="renderLessons();showView(\'lessons\')">← All lessons</button>';
+  h+='<section class="panel"><h3>'+esc(l.title)+'</h3><div class="muted">'+esc(l.level.code)+' '+esc(l.level.name)+' · '+esc(l.focus)+' · ~'+l.minutes+' min</div><p>'+esc(l.intro)+'</p></section>';
+  h+='<section class="panel"><h3>Vocabulary</h3><table><tr><th>Italian</th><th>English</th><th>Pronunciation</th><th></th></tr>';
+  l.vocab.forEach(v=>{ h+='<tr><td><b>'+esc(v.it)+'</b></td><td>'+esc(v.en)+'</td><td>'+esc(v.pron)+'</td><td><button class="spk" onclick="speak(\''+v.it.replace(/'/g,"\\'")+'\')">🔊</button></td></tr>'; });
+  h+='</table></section>';
+  h+='<section class="panel"><h3>Grammar</h3>';
+  l.grammar.forEach(g=>{
+    h+='<p><b>'+esc(g.title)+'</b> — '+esc(g.body)+'</p><ul>';
+    g.examples.forEach(e=>{ h+='<li><i>'+esc(e.it)+'</i> — '+esc(e.en)+' <button class="spk" onclick="speak(\''+e.it.replace(/'/g,"\\'")+'\')">🔊</button></li>'; });
+    h+='</ul>';
+  });
+  h+='</section>';
+  const dlgTexts=l.dialogue.map(d=>d.it);
+  h+='<section class="panel"><h3>Dialogue <button class="spk" onclick=\'speakSeq('+JSON.stringify(dlgTexts)+')\'>▶ Play all</button></h3>';
+  l.dialogue.forEach(d=>{ h+='<p class="dlg"><span class="who">'+esc(d.speaker)+':</span> '+esc(d.it)+' <button class="spk" onclick="speak(\''+d.it.replace(/'/g,"\\'")+'\')">🔊</button><br><span class="muted">'+esc(d.en)+'</span></p>'; });
+  h+='</section>';
+  h+='<section class="panel"><h3>Exercises</h3>';
+  l.exercises.forEach((e,ei)=>{
+    h+='<div class="ex"><div>'+(ei+1)+'. '+esc(e.prompt)+'</div>';
+    if(e.kind==="choice"){
+      h+='<div class="muted">'+e.options.map((o,oi)=>(oi+1)+") "+esc(o)).join(" · ")+'</div>';
+      h+='<button class="spk" onclick="this.nextElementSibling.classList.toggle(\'show\')">Show answer</button><div class="ans"><b>Answer: '+(e.answer+1)+') '+esc(e.options[e.answer])+'</b> — '+esc(e.explain)+'</div>';
+    }else{
+      h+='<button class="spk" onclick="this.nextElementSibling.classList.toggle(\'show\')">Show answer</button><div class="ans"><b>Answer: '+esc(e.answer)+'</b>'+(e.accept&&e.accept.length?' (also accepted: '+e.accept.map(esc).join(", ")+')':'')+' — '+esc(e.explain)+'</div>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="rowbtns"><button class="primary" onclick="toggleDone(\''+l.id+'\')">'+(lessonDone[l.id]?'✓ Completed — tap to undo':'Mark lesson complete')+'</button><button onclick="startCards(\''+l.id+'\')">🃏 Flashcards for this lesson</button></div></section>';
+  document.getElementById("view-lesson").innerHTML=h;
+  showView("lesson");
+}
+function toggleDone(id){ if(lessonDone[id])delete lessonDone[id]; else lessonDone[id]=true; saveLessons(); openLesson(id); }
+/* ---- Flashcards ---- */
+let deck=[],deckIdx=0,flipped=false;
+function startCards(scope){
+  if(scope==="all")deck=ALL_CARDS.slice();
+  else if(["A1","A2","B1","B2"].indexOf(scope)>=0)deck=ALL_CARDS.filter(c=>c.level===scope);
+  else deck=ALL_CARDS.filter(c=>c.lesson===scope);
+  deckIdx=0; flipped=false; showView("cards"); renderCard();
+}
+function renderCard(){
+  const el=document.getElementById("view-cards");
+  if(!deck.length){el.innerHTML='<p class="muted center">No cards in this deck yet.</p>';return}
+  const c=deck[deckIdx]; const st=cardState[c.id]||0;
+  const known=deck.filter(x=>(cardState[x.id]||0)===2).length;
+  let h='<p class="center muted">Card '+(deckIdx+1)+' / '+deck.length+' · '+known+' known in this deck</p><div class="prog"><i style="width:'+Math.round(known/deck.length*100)+'%"></i></div>';
+  h+='<div class="flash'+(flipped?' flipped':'')+'" onclick="flipped=!flipped;renderCard()"><div class="flash-inner"><div class="face"><div class="big">'+esc(c.it)+'</div><div class="small">'+esc(c.pron)+' · Tap to flip · <span style="text-decoration:underline" onclick="event.stopPropagation();speak(\''+c.it.replace(/'/g,"\\'")+'\')">🔊 hear it</span></div></div><div class="face back"><div class="big" style="font-size:24px">'+esc(c.en)+'</div><div class="small">'+esc(c.it)+'</div></div></div></div>';
+  h+='<div class="statebtns"><button onclick="setState(0)">○ New</button><button class="'+(st===1?'sel-learning':'')+'" onclick="setState(1)">◐ Learning</button><button class="'+(st===2?'sel-known':'')+'" onclick="setState(2)">● Known</button></div>';
+  h+='<div class="statebtns"><button onclick="moveCard(-1)">← Prev</button><button onclick="shuffleDeck()">🔀 Shuffle</button><button onclick="moveCard(1)">Next →</button></div>';
+  h+='<div class="rowbtns" style="justify-content:center"><button onclick="startCards(\'all\')">All 130 words</button><button onclick="startCards(\'A1\')">A1</button><button onclick="startCards(\'A2\')">A2</button><button onclick="startCards(\'B1\')">B1</button><button onclick="startCards(\'B2\')">B2</button></div>';
+  el.innerHTML=h;
+}
+function setState(s){ const c=deck[deckIdx]; cardState[c.id]=s; saveCards(); renderCard(); }
+function moveCard(d){ deckIdx=(deckIdx+d+deck.length)%deck.length; flipped=false; renderCard(); }
+function shuffleDeck(){ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=deck[i];deck[i]=deck[j];deck[j]=t} deckIdx=0; flipped=false; renderCard(); }
+/* ---- Quiz (built from the course's 64 exercises) ---- */
+let quiz=[],quizIdx=0,quizScore=0,quizAnswered=false;
+function startQuiz(){
+  quiz=QUIZ_POOL.slice();
+  for(let i=quiz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=quiz[i];quiz[i]=quiz[j];quiz[j]=t}
+  quiz=quiz.slice(0,20).map(q=>{ const opts=q.opts.slice(); for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=opts[i];opts[i]=opts[j];opts[j]=t} return {q:q.q,opts:opts,ans:q.ans,explain:q.explain}; });
+  quizIdx=0; quizScore=0; quizAnswered=false; showView("quiz"); renderQuiz();
+}
+function renderQuiz(){
+  const el=document.getElementById("view-quiz");
+  if(quizIdx>=quiz.length){
+    el.innerHTML='<section class="panel center"><h3>Quiz complete</h3><p style="font-size:22px">Score: <b>'+quizScore+' / '+quiz.length+'</b></p><p class="muted">Questions are drawn from the course\'s own 64 exercises.</p><div class="rowbtns" style="justify-content:center"><button class="primary" onclick="startQuiz()">↻ New quiz</button><button onclick="renderLessons();showView(\'lessons\')">Back to lessons</button></div></section>'; return;
+  }
+  const q=quiz[quizIdx];
+  let h='<p class="muted">Question '+(quizIdx+1)+' / '+quiz.length+' · Score '+quizScore+'</p><div class="quizq">'+esc(q.q)+'</div>';
+  q.opts.forEach((o,i)=>{ h+='<button class="opt" onclick="answerQuiz(this,'+i+')">'+esc(o)+'</button>'; });
+  h+='<div id="quiz-next"></div>';
+  el.innerHTML=h;
+}
+function answerQuiz(btn,idx){
+  if(quizAnswered)return; quizAnswered=true;
+  const q=quiz[quizIdx]; const right=q.opts[idx]===q.ans;
+  if(right)quizScore++;
+  document.querySelectorAll("#view-quiz .opt").forEach(b=>{ if(b.textContent===q.ans)b.classList.add("right"); else if(b===btn)b.classList.add("wrong"); });
+  document.getElementById("quiz-next").innerHTML='<p>'+(right?'✅ Correct!':'❌ The answer is: <b>'+esc(q.ans)+'</b>')+'</p><p class="muted">'+esc(q.explain)+'</p><div class="rowbtns"><button class="primary" onclick="quizIdx++;quizAnswered=false;renderQuiz()">Next →</button></div>';
+}
+renderLessons();
+</script>
+</body>
+</html>
